@@ -7,7 +7,6 @@ bool isValid(int x, int y, int m, int n){
     return x>=0 && x<m && y>=0 && y<n;
 }
 
-// Time limit exceeded for large inputs, but works for small inputs
 bool DFS(int x, int y, int m, int n, vector<vector<char>>& board, int idx, string& word, vector<vector<bool>>& visited){
     if(board[x][y] != word[idx]) return false;
     if(idx == word.size()-1) return true;
@@ -30,6 +29,21 @@ int main(){
     int m = board.size();
     int n = board[0].size();
     vector<vector<bool>> visited(m, vector<bool>(n, false));
+
+    vector<int> freq(128, 0);
+    // first optimization : check whether the board contains enough occurrences of every character in the word. 
+    for(auto& row : board) {
+        for(char ch : row) freq[ch]++;
+    }
+    for(char ch : word) {
+        if(--freq[ch] < 0) return false;
+    }
+
+    // second optimization : If the last character occurs less frequently, reverse the word.
+    // This is because we want to start searching from the character that has fewer occurrences to reduce the search space.
+    if(freq[word.back()] < freq[word[0]]) {
+        reverse(word.begin(), word.end());
+    }
 
     for(int i=0; i<m; i++){
         for(int j=0; j<n; j++){
