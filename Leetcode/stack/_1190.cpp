@@ -8,23 +8,23 @@ int main(){
     string s = "(ed(et(oc))el)";
     int n = s.size();
     unordered_map<int, int> door;
-    int left = 0, right = n-1;
-    while(left < right){
-        if(s[left] == '(' && s[right] == ')') {
-            door[left] = right; 
-            door[right] = left;
-            left++;
-            right--;
+    stack<int> st;
+    for(int i = 0; i < n; i++) {
+        if(s[i] == '(') st.push(i);
+        else if(s[i] == ')') {
+            int j = st.top();
+            st.pop();
+            door[i] = j;
+            door[j] = i;
         }
-        if(s[left] != '(') left++;
-        if(s[right] != ')') right--;
     }
+
     string ans = "";
-    int L2R = 1;
-    for(int i=0; i<n; i+=L2R){
+    int dir = 1;
+    for(int i=0; i<n; i+=dir){
         if(s[i] == '(' || s[i] == ')'){
             i = door[i];
-            L2R = -L2R;
+            dir = -dir;
         }else{
             ans.push_back(s[i]);
         }
