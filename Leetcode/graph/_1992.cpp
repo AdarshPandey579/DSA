@@ -6,10 +6,10 @@ bool isValid(int x, int y, int m, int n) {
     return x >= 0 && x < m && y >= 0 && y < n;
 }
 
-void BFS(int i, int j, int m, int n, vector<vector<int>>& land, vector<vector<bool>>& visited, vector<vector<int>>& ans){
+void BFS(int i, int j, int m, int n, vector<vector<int>>& land, vector<vector<int>>& ans){
     queue<pair<int, int>> q;
     q.push({i, j});
-    visited[i][j] = true;
+    land[i][j] = 0;
     pair<int, int> end;
     while(!q.empty()){
         pair<int, int> node = q.front();
@@ -20,8 +20,8 @@ void BFS(int i, int j, int m, int n, vector<vector<int>>& land, vector<vector<bo
         for(auto dir : directions){
             int x_ = x + dir[0];
             int y_ = y + dir[1];
-            if(isValid(x_, y_, m, n) && !visited[x_][y_] && land[x_][y_] != 0){
-                visited[x_][y_] = true;
+            if(isValid(x_, y_, m, n) && land[x_][y_] != 0){
+                land[x_][y_] = 0;
                 q.push({x_, y_});
             }
         }
@@ -33,13 +33,12 @@ int main(){
     vector<vector<int>> land = {{1, 0, 0}, {0, 1, 1}, {0, 1, 1}};
     int m = land.size();
     int n = land[0].size();
-    vector<vector<bool>> visited(m, vector<bool>(n, false));
     vector<vector<int>> ans;
 
     for(int i=0; i<m; i++){
         for(int j=0; j<n; j++){
-            if(land[i][j] == 1 && !visited[i][j]){
-                BFS(i, j, m, n, land, visited, ans);
+            if(land[i][j] == 1){
+                BFS(i, j, m, n, land, ans);
             }
         }
     }
